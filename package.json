@@ -1,0 +1,25 @@
+{
+  "name": "check-native-modules",
+  "version": "0.0.1",
+  "private": false,
+  "description": "一个用于检查项目中是否存在原生依赖（Native Modules）的 CLI 工具。",
+  "main": "bin/index.js",
+  "type": "module",
+  "bin": {
+    "check-native-modules": "bin/index.js"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@npmcli/arborist": "^9.1.9",
+    "chalk": "^5.6.2"
+  }
+}

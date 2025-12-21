@@ -1,0 +1,31 @@
+name: release new version
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  publish-npm:
+    runs-on: ubuntu-latest
+    steps:
+      # checkout 代码
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # 获取完整历史
+          clean: true # 清理工作目录
+      # 准备 node
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 18
+          registry-url: https://registry.npmjs.org/
+      # 准备 pnpm
+      - uses: pnpm/action-setup@v4
+        with:
+          cache: pnpm
+      # 安装依赖
+      - run: pnpm install
+      # 写入 npm token
+      - run: echo "//registry.npmjs.org/:_authToken=${{ secrets.npm_token }}" > .npmrc
+      # 发布
+      - run: pnpm publish
